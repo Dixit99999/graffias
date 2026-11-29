@@ -1071,10 +1071,11 @@
                     submitLabel.textContent = 'Envoi en cours...';
                     try {
                         const payload = {
-                            nom,
-                            coordonnees,
-                            besoin,
-                            _subject: `Nouvelle demande Graffias — ${nom}`
+                            Nom_Entreprise: nom,
+                            Coordonnees: coordonnees,
+                            Besoin: besoin,
+                            _subject: `Nouvelle demande Graffias — ${nom}`,
+                            _template: 'table'
                         };
                         if (contactCfg.web3formsAccessKey) {
                             payload.access_key = contactCfg.web3formsAccessKey;
@@ -1089,7 +1090,10 @@
                             body: JSON.stringify(payload)
                         });
 
-                        if (!response.ok) throw new Error('Erreur réseau');
+                        const data = await response.json().catch(() => ({}));
+                        if (!response.ok || data.success === false || data.success === 'false') {
+                            throw new Error(data.message || 'Activation requise ou erreur réseau');
+                        }
 
                         formSuccessTitle.textContent = 'Demande bien envoyée !';
                         formSuccessDesc.textContent = 'Merci pour votre message. Je reviens vers vous sous 24h pour en discuter simplement.';

@@ -180,13 +180,8 @@ window.GRAFFIAS_CONFIG = {
         email: "contact@graffias.fr",
         locationNote: "Basé à Rodez (Aveyron) — Accompagnement en Aveyron et partout en France à distance.",
 
-        // Envoi automatique du formulaire sans serveur :
-        // - Dès que votre boîte mail contact@graffias.fr est active, vous pouvez mettre :
-        //   formEndpoint: "https://formsubmit.co/ajax/contact@graffias.fr"
-        //   (ou une URL Formspree "https://formspree.io/f/VOTRE_ID" / clé Web3Forms).
-        // - Tant que formEndpoint est vide (""), l'envoi prépare proprement l'email
-        //   vers contact@graffias.fr ET propose un envoi 1-clic sur WhatsApp avec le texte saisi.
-        formEndpoint: "",
+        // Envoi automatique du formulaire sans serveur (actif vers contact@graffias.fr) :
+        formEndpoint: "https://formsubmit.co/ajax/contact@graffias.fr",
         web3formsAccessKey: ""
     },
 
