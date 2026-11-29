@@ -94,8 +94,8 @@ window.GRAFFIAS_CONFIG = {
                 title: "Modèle de Site Vitrine Artisan",
                 tag: "Site Clé en Main",
                 description: "Un site rapide, ultra-lisible sur téléphone, conçu pour transformer les visiteurs locaux en appels et demandes de devis.",
-                url: "https://vitrine-artisan-graffias.vercel.app",
-                domainLabel: "vitrine-artisan-graffias.vercel.app",
+                url: "https://vitrine.graffias.fr",
+                domainLabel: "vitrine.graffias.fr",
                 ctaLabel: "Tester le site vitrine",
                 previewType: "vitrine"
             },
@@ -103,8 +103,8 @@ window.GRAFFIAS_CONFIG = {
                 title: "Application « Devis Minute BTP »",
                 tag: "Outil de Chiffrage",
                 description: "Un outil web pensé pour dicter ou chiffrer un devis propre avec PDF et signature en 2 minutes, sans tableur compliqué.",
-                url: "https://devis-minute-btp.vercel.app",
-                domainLabel: "devis-minute-btp.vercel.app",
+                url: "https://devis.graffias.fr",
+                domainLabel: "devis.graffias.fr",
                 ctaLabel: "Tester l'outil de devis",
                 previewType: "devis"
             },
@@ -112,8 +112,8 @@ window.GRAFFIAS_CONFIG = {
                 title: "Récolte d'Avis Google par SMS",
                 tag: "Visibilité Locale",
                 description: "Envoyez un SMS en 1 clic après intervention pour récolter des avis 5 étoiles sur Google Maps et traiter les retours en privé.",
-                url: "https://avis-google-saas.vercel.app/demo?nom=Garage+Dupont",
-                domainLabel: "avis-google-saas.vercel.app",
+                url: "https://avis.graffias.fr/demo?nom=Garage+Dupont",
+                domainLabel: "avis.graffias.fr",
                 ctaLabel: "Tester la démo Avis Google",
                 previewType: "avis"
             }
@@ -123,8 +123,8 @@ window.GRAFFIAS_CONFIG = {
                 title: "Mon Nouvel Outil Métier",
                 tag: "Application Web",
                 description: "Courte explication de ce que fait l'outil pour vos clients.",
-                url: "https://mon-nouvel-outil.vercel.app",
-                domainLabel: "mon-nouvel-outil.vercel.app",
+                url: "https://outil.graffias.fr",
+                domainLabel: "outil.graffias.fr",
                 ctaLabel: "Voir la démonstration",
                 previewType: "generic",
                 previewBadge: "Nouvelle démo",
