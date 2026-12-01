@@ -112,8 +112,8 @@ window.GRAFFIAS_CONFIG = {
                 title: "Application « Avis Pro »",
                 tag: "Visibilité Locale",
                 description: "Collectez automatiquement des avis 5 étoiles sur Google par SMS ou plaque NFC / QR Code et gérez les mécontentements en privé.",
-                url: "https://avis.graffias.fr",
-                domainLabel: "avis.graffias.fr",
+                url: "https://avispros.graffias.fr",
+                domainLabel: "avispros.graffias.fr",
                 ctaLabel: "Découvrir Avis Pro",
                 previewType: "avis"
             }
