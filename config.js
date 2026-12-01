@@ -109,12 +109,12 @@ window.GRAFFIAS_CONFIG = {
                 previewType: "devis"
             },
             {
-                title: "Récolte d'Avis Google par SMS",
+                title: "Application « Avis Pro »",
                 tag: "Visibilité Locale",
-                description: "Envoyez un SMS en 1 clic après intervention pour récolter des avis 5 étoiles sur Google Maps et traiter les retours en privé.",
-                url: "https://avis.graffias.fr/demo?nom=Garage+Dupont",
+                description: "Collectez automatiquement des avis 5 étoiles sur Google par SMS ou plaque NFC / QR Code et gérez les mécontentements en privé.",
+                url: "https://avis.graffias.fr",
                 domainLabel: "avis.graffias.fr",
-                ctaLabel: "Tester la démo Avis Google",
+                ctaLabel: "Découvrir Avis Pro",
                 previewType: "avis"
             }
 
