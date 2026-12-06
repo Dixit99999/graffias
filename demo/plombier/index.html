@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Plombier-Chauffagiste — Aperçu gratuit</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --dark: #0f172a;
+      --dark-2: #1e293b;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --emerald: #10b981;
+      --amber: #fbbf24;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 76px;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
+
+    /* 1. Bandeau Aperçu */
+    .preview-bar {
+      background: #020617;
+      color: #cbd5e1;
+      font-size: 13px;
+      text-align: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .preview-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .preview-bar strong { color: #ffffff; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { min-width: 0; }
+    .brand-name {
+      font-weight: 700;
+      font-size: 17px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-lg { padding: 15px 24px; font-size: 16px; border-radius: 12px; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* 2. Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+      color: #ffffff;
+      padding: 48px 0 56px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fdba74;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 760px;
+    }
+    .hero-desc {
+      margin-top: 16px;
+      font-size: 17px;
+      color: #cbd5e1;
+      max-width: 640px;
+    }
+    .rating-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      width: fit-content;
+    }
+    .stars { color: var(--amber); letter-spacing: 1px; }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .hero-actions .btn { width: 100%; }
+
+    /* 3. Réassurance */
+    .trust {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .trust-title { font-weight: 700; font-size: 15px; }
+    .trust-text { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* 4. Prestations */
+    .section { padding: 52px 0; }
+    h2 {
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .section-sub { color: var(--muted); margin-top: 8px; max-width: 620px; }
+    .cards-2 {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .card h3 { font-size: 18px; margin-top: 12px; }
+    .card p { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+    /* 5. Avis Google */
+    .reviews-section { background: var(--dark); color: #ffffff; padding: 52px 0; }
+    .reviews-section .section-sub { color: #cbd5e1; }
+    .reviews-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .review-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .review-text { font-size: 14px; color: #e2e8f0; margin-top: 8px; }
+    .review-author {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #334155;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .review-author strong { color: #ffffff; }
+
+    /* 6. Contact */
+    .contact-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .steps { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+    .step { display: flex; align-items: center; gap: 12px; }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .direct-line { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .direct-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .direct-phone { display: inline-block; margin-top: 4px; font-size: 24px; font-weight: 800; color: var(--accent); }
+
+    .form-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--white);
+      font-family: inherit;
+    }
+    .form-success { display: none; text-align: center; padding: 28px 12px; }
+    .check-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #d1fae5;
+      color: #047857;
+      font-size: 22px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--white);
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Barre mobile fixe */
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .mobile-bar .btn { width: 100%; padding: 14px; font-size: 16px; }
+    .hide-sm { display: none; }
+
+    @media (min-width: 640px) {
+      .hero-actions { flex-direction: row; }
+      .hero-actions .btn { width: auto; }
+      .cards-2 { grid-template-columns: repeat(2, 1fr); }
+      .hide-sm { display: inline; }
+      .show-sm { display: none; }
+    }
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .mobile-bar { display: none; }
+      .trust-grid { grid-template-columns: repeat(4, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+      .contact-box { grid-template-columns: 1fr 1fr; padding: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Bandeau Aperçu -->
+  <div class="preview-bar">
+    <span class="preview-dot"></span>
+    Aperçu gratuit préparé pour <strong data-bind="nom">Votre Entreprise</strong> — Mise en ligne possible sous 48h.
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-name" data-bind="nom">Votre Entreprise</div>
+        <div class="brand-sub">Plombier-Chauffagiste • <span data-bind="ville">Rodez</span></div>
+      </div>
+      <a class="btn btn-primary" data-tel-href href="tel:+33600000000">
+        <span class="hide-sm" data-bind="tel">06 12 34 56 78</span>
+        <span class="show-sm">Appeler</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">Artisan Plombier-Chauffagiste • <span data-bind="ville">Rodez</span> et alentours</div>
+      <h1><span data-bind="nom">Votre Entreprise</span> — Votre plombier-chauffagiste à <span data-bind="ville">Rodez</span></h1>
+      <p class="hero-desc">
+        Installation chauffage &amp; pompe à chaleur, rénovation de salle de bain clé en main et dépannage rapide. Travail soigné, tarifs clairs et devis gratuit.
+      </p>
+
+      <div id="rating-pill" class="rating-pill">
+        <span class="stars">★★★★★</span>
+        <strong id="rating-val">4,8/5 sur Google</strong>
+        <span id="rating-avis" style="color:#cbd5e1;"></span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" data-tel-href href="tel:+33600000000">
+          Appeler le <span data-bind="tel">06 12 34 56 78</span>
+        </a>
+        <a class="btn btn-outline btn-lg" href="#devis">Demander un devis gratuit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Bandeau de réassurance -->
+  <section class="trust">
+    <div class="container trust-grid">
+      <div>
+        <div class="trust-title">Assurance Décennale</div>
+        <div class="trust-text">Travaux garantis 10 ans pour une sérénité totale.</div>
+      </div>
+      <div>
+        <div class="trust-title">Devis clair &amp; gratuit</div>
+        <div class="trust-text">Tarif détaillé avant intervention, zéro surprise.</div>
+      </div>
+      <div>
+        <div class="trust-title">Artisan local</div>
+        <div class="trust-text">Intervention rapide à <span data-bind="ville">Rodez</span> et 30 km autour.</div>
+      </div>
+      <div>
+        <div class="trust-title">Matériel de marque</div>
+        <div class="trust-text">Atlantic, De Dietrich, Grohe, Frisquet, Daikin.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Prestations clés -->
+  <section class="section">
+    <div class="container">
+      <h2>Nos prestations plomberie &amp; chauffage</h2>
+      <p class="section-sub">
+        Un seul interlocuteur de confiance pour vos projets de rénovation, d'installation ou de dépannage à <span data-bind="ville">Rodez</span>.
+      </p>
+
+      <div class="cards-2">
+        <div class="card">
+          <span class="card-tag">Haute performance</span>
+          <h3>Chauffage &amp; Pompes à Chaleur</h3>
+          <p>Installation et remplacement de chaudières (gaz, fioul, granulés), pompes à chaleur air/eau et chauffe-eau thermodynamiques.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Sur mesure</span>
+          <h3>Salle de Bain clé en main</h3>
+          <p>Création et rénovation complète : douche à l'italienne, remplacement de baignoire, meuble vasque, WC suspendu et robinetterie.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Intervention rapide</span>
+          <h3>Dépannage &amp; Recherche de fuite</h3>
+          <p>Intervention rapide pour fuites d'eau, pannes de chauffage, chauffe-eau hors service, débouchage et remplacement d'éléments défectueux.</p>
+        </div>
+        <div class="card">
+          <span class="card-tag">Sécurité &amp; économies</span>
+          <h3>Entretien annuel &amp; Désembouage</h3>
+          <p>Entretien obligatoire de votre chaudière ou pompe à chaleur, détartrage et désembouage du circuit pour réduire vos factures d'énergie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Avis Clients Google -->
+  <section class="reviews-section">
+    <div class="container">
+      <h2>Vos avis clients mis en avant</h2>
+      <p class="section-sub">
+        Exemple d'affichage automatique de vos meilleurs avis Google 5 étoiles pour rassurer vos futurs clients.
+      </p>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">« Remplacement de notre ancienne chaudière par une pompe à chaleur. Travail hyper propre, délais respectés et explications claires. Je recommande <span data-bind="nom">cette entreprise</span> sans hésiter. »</p>
+          </div>
+          <div class="review-author"><strong>Laurent M.</strong> • <span data-bind="ville">Rodez</span></div>
+        </div>
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">« Intervention rapide pour une fuite sous évier un vendredi soir. Tarif annoncé avant travaux et aucune mauvaise surprise sur la facture. Très sérieux. »</p>
+          </div>
+          <div class="review-author"><strong>Sophie D.</strong> • Secteur <span data-bind="ville">Rodez</span></div>
+        </div>
+        <div class="review-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">« Rénovation complète de notre salle de bain avec douche à l'italienne. Chantier laissé nickel chaque soir, finitions impeccables. »</p>
+          </div>
+          <div class="review-author"><strong>Marc &amp; Céline B.</strong> • <span data-bind="ville">Rodez</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact & Zone d'intervention -->
+  <section id="devis" class="section">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>Besoin d'un devis à <span data-bind="ville">Rodez</span> ?</h2>
+          <p class="section-sub">
+            <strong data-bind="nom">Votre Entreprise</strong> intervient à <strong data-bind="ville">Rodez</strong> et dans un rayon de <strong>30 km</strong> pour tous vos travaux de chauffage, climatisation, salle de bain et plomberie.
+          </p>
+
+          <div class="steps">
+            <div class="step"><span class="step-num">1</span><span>Réponse rapide et visite sur place si nécessaire</span></div>
+            <div class="step"><span class="step-num">2</span><span>Devis détaillé, gratuit et sans engagement</span></div>
+            <div class="step"><span class="step-num">3</span><span>Intervention directe par votre artisan local</span></div>
+          </div>
+
+          <div class="direct-line">
+            <div class="direct-label">Ligne directe</div>
+            <a class="direct-phone" data-tel-href href="tel:+33600000000" data-bind="tel">06 12 34 56 78</a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div id="form-success" class="form-success">
+            <div class="check-circle">✓</div>
+            <h3>Demande bien reçue (mode aperçu)</h3>
+            <p style="font-size:14px; color:#475569; margin-top:8px;">
+              Une fois votre site en ligne, cette demande arrive directement par SMS et email sur votre téléphone.
+            </p>
+          </div>
+
+          <form id="demo-form">
+            <div class="field">
+              <label for="c-nom">Votre nom</label>
+              <input id="c-nom" type="text" required placeholder="Ex : Jean Martin" />
+            </div>
+            <div class="field">
+              <label for="c-tel">Votre téléphone</label>
+              <input id="c-tel" type="tel" required placeholder="06 00 00 00 00" />
+            </div>
+            <div class="field">
+              <label for="c-besoin">Type de besoin</label>
+              <select id="c-besoin">
+                <option>Chauffage / Pompe à chaleur</option>
+                <option>Rénovation de salle de bain</option>
+                <option>Dépannage / Fuite d'eau</option>
+                <option>Entretien chaudière</option>
+                <option>Autre demande</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+              Être rappelé gratuitement
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> <span data-bind="nom">Votre Entreprise</span> — Plombier-Chauffagiste à <span data-bind="ville">Rodez</span>. Maquette de démonstration réalisée par Graffias.
+  </footer>
+
+  <!-- Barre mobile fixe -->
+  <div class="mobile-bar">
+    <a class="btn btn-primary" data-tel-href href="tel:+33600000000">
+      Appeler <span data-bind="tel">06 12 34 56 78</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const nom = (params.get("nom") || "").trim() || "Dupont Plomberie Chauffage";
+      const ville = (params.get("ville") || "").trim() || "Rodez";
+      const rawTel = (params.get("tel") || "").trim() || "06 12 34 56 78";
+
+      function formatPhone(raw) {
+        const cleaned = raw.replace(/[^\d+]/g, "");
+        if (!cleaned) return { display: "06 00 00 00 00", href: "tel:+33600000000" };
+        let local = cleaned;
+        if (local.startsWith("+33")) local = "0" + local.slice(3);
+        else if (local.startsWith("33") && local.length === 11) local = "0" + local.slice(2);
+        const display = local.length === 10
+          ? local.replace(/(\d{2})(?=\d)/g, "$1 ").trim()
+          : raw;
+        return { display, href: "tel:" + cleaned };
+      }
+
+      const phone = formatPhone(rawTel);
+
+      document.title = nom + " — Plombier-Chauffagiste à " + ville;
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      document.querySelectorAll('[data-bind="nom"]').forEach((el) => (el.textContent = nom));
+      document.querySelectorAll('[data-bind="ville"]').forEach((el) => (el.textContent = ville));
+      document.querySelectorAll('[data-bind="tel"]').forEach((el) => (el.textContent = phone.display));
+      document.querySelectorAll("[data-tel-href]").forEach((el) => el.setAttribute("href", phone.href));
+
+      const noteNum = Number((params.get("note") || "").replace(",", "."));
+      const avisCount = (params.get("avis") || "").trim();
+      if (!Number.isNaN(noteNum) && noteNum >= 4.2 && noteNum <= 5) {
+        document.getElementById("rating-pill").style.display = "inline-flex";
+        document.getElementById("rating-val").textContent = noteNum.toFixed(1).replace(".", ",") + "/5 sur Google";
+        if (avisCount) {
+          document.getElementById("rating-avis").textContent = "(" + avisCount + " avis clients)";
+        }
+      }
+
+      const form = document.getElementById("demo-form");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        form.style.display = "none";
+        document.getElementById("form-success").style.display = "block";
+      });
+    })();
+  </script>
+</body>
+</html>
