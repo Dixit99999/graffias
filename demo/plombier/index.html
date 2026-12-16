@@ -546,10 +546,11 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      const nom = (params.get("nom") || "").trim() || "Dupont Plomberie Chauffage";
-      const ville = (params.get("ville") || "").trim() || "Rodez";
-      const rawTel = (params.get("tel") || "").trim() || "06 12 34 56 78";
+      const injected = window.__GRAFFIAS_DEMO__ || {};
+      const params = new URLSearchParams(window.__GRAFFIAS_SEARCH__ || window.location.search);
+      const nom = (injected.nom || params.get("nom") || "").trim() || "Dupont Plomberie Chauffage";
+      const ville = (injected.ville || params.get("ville") || "").trim() || "Rodez";
+      const rawTel = (injected.tel || params.get("tel") || "").trim() || "06 12 34 56 78";
 
       function formatPhone(raw) {
         const cleaned = raw.replace(/[^\d+]/g, "");

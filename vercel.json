@@ -1,4 +1,15 @@
 {
+  "functions": {
+    "api/d.js": {
+      "includeFiles": "demo/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/d/:slug",
+      "destination": "/api/d?slug=:slug"
+    }
+  ],
   "headers": [
     {
       "source": "/config.js",
