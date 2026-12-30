@@ -32,6 +32,27 @@ function buildSuffixedSlug(baseSlug, index, maxLen = 40) {
   return `${trimmedBase}${suffix}`;
 }
 
+export function parseOptionalNote(raw) {
+  if (raw == null || raw === '') return null;
+  const match = String(raw)
+    .trim()
+    .replace(',', '.')
+    .match(/-?\d+(?:\.\d+)?/);
+  if (!match) return null;
+  const num = Math.round(Number(match[0]) * 10) / 10;
+  if (Number.isNaN(num) || num < 0 || num > 5) return null;
+  return num;
+}
+
+export function parseOptionalAvis(raw) {
+  if (raw == null || raw === '') return null;
+  const match = String(raw).trim().match(/-?\d+/);
+  if (!match) return null;
+  const num = parseInt(match[0], 10);
+  if (Number.isNaN(num) || num < 0) return null;
+  return num;
+}
+
 export async function POST(request) {
   try {
     const apiKey = request.headers.get('x-api-key');
@@ -59,6 +80,8 @@ export async function POST(request) {
     const ville = body?.ville != null ? String(body.ville).trim() : null;
     const tel = body?.tel != null ? String(body.tel).trim() : null;
     const metier = resolveMetier(body?.metier);
+    const note = parseOptionalNote(body?.note);
+    const avis = parseOptionalAvis(body?.avis);
 
     const supabase = getSupabaseAdmin();
     const baseSlug = slugifyName(nom, 40);
@@ -101,6 +124,8 @@ export async function POST(request) {
           ville,
           tel,
           metier,
+          ...(note !== null ? { note } : {}),
+          ...(avis !== null ? { avis } : {}),
         })
         .select('slug')
         .single();
