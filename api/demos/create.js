@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { getSupabaseAdmin } from '../../lib/supabaseAdmin.js';
+import { resolveMetier } from '../../lib/tradesConfig.js';
 
 function isValidApiKey(provided, expected) {
   if (!provided || !expected) return false;
@@ -57,9 +58,7 @@ export async function POST(request) {
 
     const ville = body?.ville != null ? String(body.ville).trim() : null;
     const tel = body?.tel != null ? String(body.tel).trim() : null;
-    const rawMetier = String(body?.metier ?? '').trim().toLowerCase();
-    const metier =
-      rawMetier.replace(/[^a-z0-9_-]/g, '') || 'plombier';
+    const metier = resolveMetier(body?.metier);
 
     const supabase = getSupabaseAdmin();
     const baseSlug = slugifyName(nom, 40);

@@ -1,13 +1,21 @@
 {
   "functions": {
     "api/d.js": {
-      "includeFiles": "demo/**"
+      "includeFiles": "demo/_template/index.html"
     }
   },
   "rewrites": [
     {
       "source": "/d/:slug",
       "destination": "/api/d?slug=:slug"
+    },
+    {
+      "source": "/demo/:metier",
+      "destination": "/api/d?metier=:metier"
+    },
+    {
+      "source": "/demo/:metier/",
+      "destination": "/api/d?metier=:metier"
     }
   ],
   "headers": [

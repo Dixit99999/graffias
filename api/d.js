@@ -1,46 +1,58 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { getSupabaseAdmin } from '../lib/supabaseAdmin.js';
+import { renderDemoHtml } from '../lib/renderDemoHtml.js';
+import { resolveMetier } from '../lib/tradesConfig.js';
 
 const PREVIEW_BOT_REGEX =
   /bot|crawler|spider|whatsapp|facebookexternalhit|preview|slack|telegram|discord/i;
-
-function escapeHtml(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 export function isLinkPreviewBot(userAgent) {
   if (!userAgent) return false;
   return PREVIEW_BOT_REGEX.test(String(userAgent));
 }
 
-function loadDemoTemplateHtml(metier) {
-  const safeMetier =
-    String(metier || 'plombier')
-      .toLowerCase()
-      .replace(/[^a-z0-9_-]/g, '') || 'plombier';
-
-  const demoRoot = path.join(process.cwd(), 'demo');
-  const requestedPath = path.join(demoRoot, safeMetier, 'index.html');
-  if (fs.existsSync(requestedPath)) {
-    return fs.readFileSync(requestedPath, 'utf8');
-  }
-
-  const fallbackPath = path.join(demoRoot, 'plombier', 'index.html');
-  return fs.readFileSync(fallbackPath, 'utf8');
+function htmlResponse(html) {
+  return new Response(html, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'private, no-cache, no-store, must-revalidate',
+    },
+  });
 }
 
 export async function GET(request) {
   try {
     const url = new URL(request.url);
+
+    // 1. Détection de la route courte traquée : /d/[slug] (ou ?slug=...)
     const querySlug = url.searchParams.get('slug');
-    const pathMatch = url.pathname.match(/^\/d\/([^/?#]+)/);
-    const rawSlug = (querySlug || (pathMatch ? decodeURIComponent(pathMatch[1]) : '')).trim().toLowerCase();
+    const slugPathMatch = url.pathname.match(/^\/d\/([^/?#]+)/);
+    const rawSlug = (
+      querySlug || (slugPathMatch ? decodeURIComponent(slugPathMatch[1]) : '')
+    )
+      .trim()
+      .toLowerCase();
+
+    // 2. Détection de la route d'aperçu direct : /demo/[metier] (ou ?metier=...)
+    const queryMetier = url.searchParams.get('metier');
+    const demoPathMatch = url.pathname.match(/^\/demo\/([^/?#]+)/);
+    const rawDirectMetier = (
+      queryMetier || (demoPathMatch ? decodeURIComponent(demoPathMatch[1]) : '')
+    ).trim();
+
+    // Mode aperçu direct (/demo/:metier?nom=...&ville=...&tel=...&note=...&avis=...)
+    if (!rawSlug && rawDirectMetier) {
+      const resolvedMetier = resolveMetier(rawDirectMetier);
+      const html = renderDemoHtml({
+        metier: resolvedMetier,
+        nom: url.searchParams.get('nom'),
+        ville: url.searchParams.get('ville'),
+        tel: url.searchParams.get('tel'),
+        note: url.searchParams.get('note'),
+        avis: url.searchParams.get('avis'),
+      });
+      return htmlResponse(html);
+    }
 
     if (!rawSlug) {
       return new Response(null, {
@@ -49,12 +61,11 @@ export async function GET(request) {
       });
     }
 
+    // Mode lien court traqué Supabase (/d/:slug)
     const supabase = getSupabaseAdmin();
     const { data: demo, error } = await supabase
       .from('demos')
-      .select(
-        'id, slug, nom, ville, tel, metier, clicks, first_clicked_at, last_clicked_at'
-      )
+      .select('*')
       .eq('slug', rawSlug)
       .maybeSingle();
 
@@ -96,56 +107,17 @@ export async function GET(request) {
       }
     }
 
-    // Lecture du template /demo/[metier]/index.html et injection des données Supabase
-    const rawHtml = loadDemoTemplateHtml(demo.metier);
-
-    const payload = {
-      nom: demo.nom || '',
-      ville: demo.ville || '',
-      tel: demo.tel || '',
-      metier: demo.metier || 'plombier',
-    };
-
-    const safeJson = JSON.stringify(payload).replace(/</g, '\\u003c');
-    const syntheticParams = new URLSearchParams();
-    if (payload.nom) syntheticParams.set('nom', payload.nom);
-    if (payload.ville) syntheticParams.set('ville', payload.ville);
-    if (payload.tel) syntheticParams.set('tel', payload.tel);
-    const safeSearchJson = JSON.stringify(`?${syntheticParams.toString()}`).replace(
-      /</g,
-      '\\u003c'
-    );
-
-    const pageTitle = payload.ville
-      ? `${payload.nom} — Aperçu à ${payload.ville}`
-      : `${payload.nom} — Aperçu de votre site`;
-
-    const injectionBlock = [
-      `<meta property="og:title" content="${escapeHtml(pageTitle)}" />`,
-      `<meta property="og:description" content="Maquette personnalisée préparée par Graffias${payload.ville ? ` (${escapeHtml(payload.ville)})` : ''}." />`,
-      `<script>window.__GRAFFIAS_DEMO__=${safeJson};window.__GRAFFIAS_SEARCH__=${safeSearchJson};</script>`,
-    ].join('\n  ');
-
-    let finalHtml = rawHtml.replace(
-      /<title>[\s\S]*?<\/title>/i,
-      `<title>${escapeHtml(pageTitle)}</title>`
-    );
-
-    // Compatibilité automatique avec tout futur template /demo/[metier]/index.html utilisant URLSearchParams(window.location.search)
-    finalHtml = finalHtml.replace(
-      /new\s+URLSearchParams\(\s*window\.location\.search\s*\)/g,
-      'new URLSearchParams(window.__GRAFFIAS_SEARCH__ || window.location.search)'
-    );
-
-    finalHtml = finalHtml.replace('</head>', `  ${injectionBlock}\n</head>`);
-
-    return new Response(finalHtml, {
-      status: 200,
-      headers: {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Cache-Control': 'private, no-cache, no-store, must-revalidate',
-      },
+    const resolvedMetier = resolveMetier(demo.metier);
+    const html = renderDemoHtml({
+      metier: resolvedMetier,
+      nom: url.searchParams.get('nom') || demo.nom || '',
+      ville: url.searchParams.get('ville') || demo.ville || '',
+      tel: url.searchParams.get('tel') || demo.tel || '',
+      note: url.searchParams.get('note') ?? demo.note ?? null,
+      avis: url.searchParams.get('avis') ?? demo.avis ?? null,
     });
+
+    return htmlResponse(html);
   } catch (err) {
     console.error('[api/d] Unexpected error:', err);
     return new Response(null, {
